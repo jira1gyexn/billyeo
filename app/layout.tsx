@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: "빌려드립니다 — 안 쓰는 물건, 필요한 사람에게",
   description: "캠핑용품부터 전동드릴까지 — 사지 말고 빌리세요. 개인 간 물건 대여 마켓플레이스.",
 };
+
+export const viewport: Viewport = { themeColor: "#F3ECE1" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
