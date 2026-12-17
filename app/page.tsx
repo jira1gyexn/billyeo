@@ -4,6 +4,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { CATEGORIES, type Item } from "@/lib/constants";
 import ItemCard from "@/components/ItemCard";
+import { IconSearch } from "@/components/Icons";
 
 export default function Home() {
   const [items, setItems] = useState<Item[]>([]);
@@ -42,19 +43,32 @@ export default function Home() {
   return (
     <main>
       <section className="hero">
-        <span className="eyebrow mono">전국 어디서나 · 대여 마켓플레이스</span>
-        <h1>안 쓰는 물건, <span className="accent display">빌려주고</span><br />필요한 물건, <span className="accent display">빌려쓰고</span></h1>
-        <p>캠핑용품부터 전동드릴까지 — 사지 말고 빌리세요. 거래는 채팅으로, 결제는 안전하게.</p>
-        <form className="search-tag" onSubmit={(e) => { e.preventDefault(); setQuery(q); }}>
-          <input value={q} onChange={(e) => setQ(e.target.value)} type="text" placeholder="어떤 물건을 찾으세요? (예: 텐트, 드릴, 프로젝터)" />
-          <button className="btn btn-primary">검색</button>
-        </form>
-        <div className="categories">
-          {["전체", ...CATEGORIES].map((c) => (
-            <span key={c} className={`chip ${c === cat ? "active" : ""}`} onClick={() => setCat(c)}>{c}</span>
+        <div>
+          <span className="eyebrow">이웃과 나누는 물건 대여</span>
+          <h1>안 쓰는 물건, <span className="accent">빌려주고</span><br />필요한 물건, <span className="accent">빌려쓰고</span></h1>
+          <p>캠핑용품부터 전동드릴까지 — 사지 말고 빌리세요. 대화는 채팅으로, 대여는 요청과 수락으로 간단하게.</p>
+          <form className="search-tag" onSubmit={(e) => { e.preventDefault(); setQuery(q); }}>
+            <IconSearch />
+            <input value={q} onChange={(e) => setQ(e.target.value)} type="text" placeholder="어떤 물건을 찾으세요? (예: 텐트, 드릴)" aria-label="물건 검색" />
+            <button className="btn btn-primary">검색</button>
+          </form>
+          <div className="hero-points"><span>하루 단위 대여</span><span>보증금은 반납 시 환급</span><span>반납한 사람만 남기는 리뷰</span></div>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          {[["⛺", "캠핑 텐트", "15,000", "#E4F0EE"], ["📷", "미러리스 카메라", "25,000", "#E7ECF5"], ["🛠️", "전동드릴 세트", "8,000", "#F3E9DC"]].map(([e, n, p, bg]) => (
+            <div className="mini-tag" key={n}><div className="mt-thumb" style={{ background: bg }}>{e}</div><b>{n}</b><div className="mt-price">{p}원<small>/일</small></div></div>
           ))}
+          <div className="stamp">대여중</div>
         </div>
       </section>
+
+      <div className="cat-wrap">
+        <div className="categories">
+          {["전체", ...CATEGORIES].map((c) => (
+            <span key={c} role="button" tabIndex={0} className={`chip ${c === cat ? "active" : ""}`} onClick={() => setCat(c)} onKeyDown={(e) => e.key === "Enter" && setCat(c)}>{c}</span>
+          ))}
+        </div>
+      </div>
 
       <div className="section-title">
         <h2 className="display">{title}</h2>

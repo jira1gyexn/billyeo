@@ -6,6 +6,8 @@ import { avgRating, bgFor, errMsg, FEE_RATE, money, type Item } from "@/lib/cons
 import { useAuth } from "@/components/AuthProvider";
 import { useToast } from "@/components/Toast";
 import Stars from "@/components/Stars";
+import Link from "next/link";
+import { IconBack, IconChat } from "@/components/Icons";
 
 type Review = { id: number; rating: number; comment: string; created_at: string; rental_id: number; profiles: { name: string } | null };
 
@@ -48,7 +50,7 @@ export default function ItemDetail() {
   }, [user, item, reviews]);
 
   if (notFound) return <main className="page"><div className="panel empty">물건을 찾을 수 없어요. 삭제되었거나 비공개일 수 있어요.</div></main>;
-  if (!item) return <main className="page"><div className="empty">불러오는 중…</div></main>;
+  if (!item) return <main className="page-wide"><div className="empty">불러오는 중…</div></main>;
 
   const isOwner = user?.id === item.owner_id;
   const r = avgRating(reviews);
@@ -101,68 +103,32 @@ export default function ItemDetail() {
   }
 
   const statusLabel = item.status === "available" ? "대여가능" : item.status === "rented" ? "대여중" : "숨김";
+  const ownerName = item.profiles?.name ?? "알 수 없음";
 
   return (
-    <main className="page" style={{ maxWidth: 560 }}>
-      <div className="panel">
-        <div className="detail-thumb" style={{ background: bgFor(item.category) }}>
-          {item.image_url ? <img src={item.image_url} alt={item.name} /> : item.emoji}
-        </div>
-        <div className="detail-body">
-          <div className="cat">{item.category}{item.region ? ` · ${item.region}` : ""}</div>
-          <h2>{item.name}</h2>
-          <p className="desc" style={{ whiteSpace: "pre-wrap" }}>{item.description}</p>
-
-          <div className="owner-row">
-            <div>
-              <div className="owner-name">{isOwner ? "내가 등록한 물건" : `${item.profiles?.name ?? "알 수 없음"} 님의 물건`}</div>
-              <div className="owner-sub">{r ? <><Stars rating={r.avg} size={12} /> {r.avg.toFixed(1)} · 리뷰 {r.count}개</> : "아직 받은 리뷰가 없어요"}</div>
+    <main className="page-wide">
+      <Link href="/" className="back-link"><IconBack /> 목록으로</Link>
+      <div className="detail-grid">
+        <div>
+          <div className="detail-thumb" style={{ background: bgFor(item.category) }}>
+            {item.image_url ? <img src={item.image_url} alt={item.name} /> : item.emoji}
+          </div>
+          <div className="detail-info">
+            <div className="cat">{item.category}{item.region ? ` · ${item.region}` : ""}</div>
+            <h1>{item.name}</h1>
+            <p className="desc">{item.description}</p>
+            <div className="owner-row">
+              <div className="user-avatar">{isOwner ? "나" : ownerName[0]}</div>
+              <div>
+                <div className="owner-name">{isOwner ? "내가 등록한 물건" : `${ownerName} 님`}</div>
+                <div className="owner-sub">{r ? <><Stars rating={r.avg} size={12} /> {r.avg.toFixed(1)} · 리뷰 {r.count}개</> : "아직 받은 리뷰가 없어요"}</div>
+              </div>
+              {r && <div className="trust-badge">신뢰도 {Math.round((r.avg / 5) * 100)}%</div>}
             </div>
-            {r && <div className="trust-badge">신뢰도 {Math.round((r.avg / 5) * 100)}%</div>}
           </div>
-
-          {!isOwner && (
-            <>
-              <div className="qty-row">
-                <label>시작일</label>
-                <input type="date" value={start} min={today()} onChange={(e) => setStart(e.target.value)}
-                  style={{ padding: "7px 10px", border: "1.5px solid var(--line)", borderRadius: 8, fontFamily: "inherit" }} />
-                <label>일수</label>
-                <input type="number" value={days} min={1} max={30} onChange={(e) => setDays(parseInt(e.target.value))} />
-                <span className={`status-stamp ${item.status}`} style={{ marginLeft: "auto" }}>{statusLabel}</span>
-              </div>
-              <div className="field" style={{ marginTop: 12, marginBottom: 0 }}>
-                <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={500} placeholder="빌려주는 분께 남길 메시지 (선택)" />
-              </div>
-            </>
-          )}
-
-          <div className="fee-box">
-            <div className="fee-row"><span>대여료 ({money(item.price_per_day)} × {d}일)</span><span className="val">{money(rentalTotal)}</span></div>
-            <div className="fee-row"><span>보증금 (반납 시 환급)</span><span className="val">{money(item.deposit)}</span></div>
-            <div className="fee-row"><span style={{ color: "var(--ink-soft)" }}>플랫폼 수수료 (10%)</span><span className="val" style={{ color: "var(--red)" }}>{money(fee)}</span></div>
-            <div className="fee-row total"><span>총 결제 예정 금액</span><span className="val">{money(total)}</span></div>
-          </div>
-
-          <div className="detail-actions">
-            {isOwner ? (
-              <>
-                <button className="btn btn-ghost" onClick={toggleHidden}>{item.status === "hidden" ? "다시 공개" : "목록에서 숨기기"}</button>
-                <button className="btn btn-danger" onClick={remove}>삭제</button>
-              </>
-            ) : (
-              <>
-                <button className="btn btn-ghost" onClick={openChat}>💬 채팅하기</button>
-                <button className="btn btn-primary" onClick={requestRental} disabled={busy || item.status !== "available"}>
-                  {item.status === "available" ? "빌리기 요청" : "지금은 대여중"}
-                </button>
-              </>
-            )}
-          </div>
-          {!isOwner && <p className="muted" style={{ marginTop: 10, fontSize: 12 }}>요청 후 빌려주는 분이 수락하면 대여가 확정돼요. 결제·보증금은 현재 당사자 간 직접 정산해요.</p>}
 
           <div className="review-section">
-            <h4>리뷰 ({reviews.length})</h4>
+            <h4>리뷰 {reviews.length}개</h4>
             {reviews.length === 0 && <div className="review-empty">아직 리뷰가 없어요.</div>}
             {reviews.map((rv) => (
               <div className="review-item" key={rv.id}>
@@ -171,17 +137,58 @@ export default function ItemDetail() {
               </div>
             ))}
             {reviewableRental && (
-              <div className="review-form" style={{ marginTop: 12 }}>
-                <div className="star-input">
-                  {[1, 2, 3, 4, 5].map((n) => <span key={n} className={n <= myRating ? "active" : ""} onClick={() => setMyRating(n)}>★</span>)}
+              <div className="review-form">
+                <div className="star-input" role="radiogroup" aria-label="별점">
+                  {[1, 2, 3, 4, 5].map((n) => <span key={n} role="radio" aria-checked={n === myRating} className={n <= myRating ? "active" : ""} onClick={() => setMyRating(n)}>★</span>)}
                 </div>
                 <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} maxLength={500} placeholder="대여 경험을 남겨주세요" />
-                <button className="btn btn-ghost" onClick={submitReview}>리뷰 등록</button>
+                <button className="btn btn-primary btn-sm" onClick={submitReview}>리뷰 등록</button>
               </div>
             )}
-            {!isOwner && !reviewableRental && <div className="review-empty" style={{ paddingBottom: 0 }}>리뷰는 이 물건을 빌리고 반납을 마친 분만 남길 수 있어요.</div>}
+            {!isOwner && !reviewableRental && <div className="review-empty">리뷰는 이 물건을 빌리고 반납을 마친 분만 남길 수 있어요.</div>}
           </div>
         </div>
+
+        <aside className="book-card">
+          <div className="bc-head">
+            <div className="bc-price">{money(item.price_per_day)}<small> /일</small></div>
+            <span className={`status-stamp ${item.status}`}>{statusLabel}</span>
+          </div>
+          {!isOwner && (
+            <>
+              <div className="book-inputs">
+                <div><label htmlFor="start">시작일</label><input id="start" type="date" value={start} min={today()} onChange={(e) => setStart(e.target.value)} /></div>
+                <div><label htmlFor="days">대여 일수</label><input id="days" type="number" value={days} min={1} max={30} onChange={(e) => setDays(parseInt(e.target.value))} /></div>
+              </div>
+              <div className="book-note">
+                <label htmlFor="note">메시지 (선택)</label>
+                <textarea id="note" value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={500} placeholder="빌려주는 분께 남길 말" />
+              </div>
+            </>
+          )}
+          <div className="fee-box">
+            <div className="fee-row"><span>대여료 ({money(item.price_per_day)} × {d}일)</span><span className="val">{money(rentalTotal)}</span></div>
+            <div className="fee-row"><span>보증금 (반납 시 환급)</span><span className="val">{money(item.deposit)}</span></div>
+            <div className="fee-row"><span>플랫폼 수수료 (10%)</span><span className="val">{money(fee)}</span></div>
+            <div className="fee-row total"><span>총 결제 예정</span><span className="val">{money(total)}</span></div>
+          </div>
+          <div className="detail-actions">
+            {isOwner ? (
+              <>
+                <button className="btn btn-ghost" onClick={toggleHidden}>{item.status === "hidden" ? "다시 공개" : "숨기기"}</button>
+                <button className="btn btn-danger" onClick={remove}>삭제</button>
+              </>
+            ) : (
+              <>
+                <button className="btn btn-ghost btn-lg" onClick={openChat}><IconChat /> 채팅</button>
+                <button className="btn btn-primary btn-lg" onClick={requestRental} disabled={busy || item.status !== "available"}>
+                  {item.status === "available" ? "빌리기 요청" : "지금은 대여중"}
+                </button>
+              </>
+            )}
+          </div>
+          {!isOwner && <p className="book-hint">요청 후 빌려주는 분이 수락하면 대여가 확정돼요. 결제와 보증금은 지금은 당사자끼리 직접 정산해요.</p>}
+        </aside>
       </div>
     </main>
   );

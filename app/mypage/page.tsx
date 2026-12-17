@@ -11,9 +11,9 @@ import RequireAuth from "@/components/RequireAuth";
 type Rental = {
   id: number; item_id: number; start_date: string; days: number; rental_fee: number; platform_fee: number; deposit: number;
   message: string; status: string; created_at: string; borrower_id: string; owner_id: string;
-  items: { name: string; emoji: string } | null; borrower: { name: string } | null; owner: { name: string } | null;
+  items: { name: string; emoji: string; image_url: string | null } | null; borrower: { name: string } | null; owner: { name: string } | null;
 };
-const SEL = "*, items(name, emoji), borrower:profiles!rentals_borrower_id_fkey(name), owner:profiles!rentals_owner_id_fkey(name)";
+const SEL = "*, items(name, emoji, image_url), borrower:profiles!rentals_borrower_id_fkey(name), owner:profiles!rentals_owner_id_fkey(name)";
 
 function MyPage() {
   const { user, name } = useAuth(); const toast = useToast(); const router = useRouter();
@@ -51,13 +51,13 @@ function MyPage() {
 
   const row = (r: Rental, mine: "borrower" | "owner") => (
     <div className="table-row" key={r.id}>
-      <div className="row-emoji">{r.items?.emoji ?? "🏷️"}</div>
+      <div className="row-emoji">{r.items?.image_url ? <img src={r.items.image_url} alt="" /> : r.items?.emoji ?? "🏷️"}</div>
       <div>
         <Link href={`/items/${r.item_id}`} className="row-title">{r.items?.name ?? "(삭제된 물건)"}</Link>
         <div className="row-meta">
-          {mine === "borrower" ? `빌려주는 분: ${r.owner?.name ?? "-"}` : `빌리는 분: ${r.borrower?.name ?? "-"}`} · {r.start_date}부터 {r.days}일 · <span className={`pill ${r.status}`}>{RENTAL_STATUS[r.status]}</span>
+          <span className={`pill ${r.status}`}>{RENTAL_STATUS[r.status]}</span><span>{mine === "borrower" ? `${r.owner?.name ?? "-"} 님에게` : `${r.borrower?.name ?? "-"} 님이`} · {r.start_date}부터 {r.days}일</span>
         </div>
-        {r.message && <div className="row-meta" style={{ marginTop: 4 }}>💬 {r.message}</div>}
+        {r.message && <div className="row-meta" style={{ marginTop: 4 }}>“{r.message}”</div>}
       </div>
       <div className="row-fee">
         {mine === "borrower" ? money(r.rental_fee + r.platform_fee) : money(r.rental_fee)}
@@ -77,18 +77,18 @@ function MyPage() {
 
   return (
     <main className="mypage-wrap">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
+      <div className="page-head">
         <div>
-          <h2 className="display" style={{ fontSize: 26 }}>{name}님의 마이페이지</h2>
-          <p style={{ color: "var(--ink-soft)", fontSize: 14, marginTop: 6 }}>내 대여 현황과 정산 내역이에요.</p>
+          <h2 className="display">{name}님의 마이페이지</h2>
+          <p>내 대여 현황과 이번 달 정산 내역이에요.</p>
         </div>
         <button className="btn btn-ghost" onClick={logout}>로그아웃</button>
       </div>
 
       <div className="summary-cards">
-        <div className="summary-card"><div className="label">이번 달 내가 낸 대여료</div><div className="num">{money(paid)}</div></div>
-        <div className="summary-card"><div className="label">이번 달 내가 받을 정산액</div><div className="num" style={{ color: "var(--teal-deep)" }}>{money(earn)}</div></div>
-        <div className="summary-card"><div className="label">이번 달 낸 플랫폼 수수료 (10%)</div><div className="num" style={{ color: "var(--ink-soft)" }}>{money(feePaid)}</div></div>
+        <div className="summary-card"><div className="label">이번 달 낸 대여료</div><div className="num">{money(paid)}</div></div>
+        <div className="summary-card hl"><div className="label">이번 달 받을 정산액</div><div className="num">{money(earn)}</div></div>
+        <div className="summary-card"><div className="label">이번 달 낸 수수료</div><div className="num">{money(feePaid)}</div></div>
       </div>
 
       <div className="mypage-tabs">
@@ -102,7 +102,7 @@ function MyPage() {
         {tab === "lent" && (lent.length ? lent.map((r) => row(r, "owner")) : <div className="empty">아직 받은 대여 요청이 없어요.</div>)}
         {tab === "items" && (myItems.length ? myItems.map((i) => (
           <div className="table-row" key={i.id}>
-            <div className="row-emoji">{i.emoji}</div>
+            <div className="row-emoji">{i.image_url ? <img src={i.image_url} alt="" /> : i.emoji}</div>
             <div><Link href={`/items/${i.id}`} className="row-title">{i.name}</Link><div className="row-meta">{i.category} · {i.status === "available" ? "대여가능" : i.status === "rented" ? "대여중" : "숨김"}</div></div>
             <div className="row-fee">{money(i.price_per_day)}/일</div>
             <div className="row-actions"><Link className="btn btn-ghost btn-sm" href={`/items/${i.id}`}>관리</Link></div>

@@ -21,7 +21,7 @@ function ChatList() {
   }, []);
   return (
     <main className="page">
-      <h2 className="display" style={{ fontSize: 26, marginBottom: 18 }}>채팅</h2>
+      <div className="page-head"><div><h2 className="display">채팅</h2><p>물건을 빌리고 빌려주는 분들과 나눈 대화예요.</p></div></div>
       <div className="table-card">
         {convs === null && <div className="empty">불러오는 중…</div>}
         {convs?.length === 0 && <div className="empty">아직 채팅이 없어요. 물건 상세에서 &apos;채팅하기&apos;를 눌러보세요.</div>}
@@ -29,7 +29,7 @@ function ChatList() {
           const other = user?.id === c.owner_id ? c.borrower?.name : c.owner?.name;
           return (
             <Link href={`/chats/${c.id}`} className="chat-list-row" key={c.id}>
-              <div className="row-emoji" style={{ fontSize: 24 }}>{c.items?.emoji ?? "🏷️"}</div>
+              <div className="row-emoji">{c.items?.emoji ?? "🏷️"}</div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 600 }}>{other ?? "알 수 없음"} <span className="muted">· {c.items?.name ?? "(삭제된 물건)"}</span></div>
                 <div className="row-meta muted" style={{ fontSize: 12 }}>{new Date(c.last_message_at).toLocaleString("ko-KR")}</div>

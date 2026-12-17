@@ -50,10 +50,14 @@ function ChatRoom() {
 
   return (
     <main className="page">
+      <Link href="/chats" className="back-link">‹ 채팅 목록</Link>
       <div className="panel">
-        <div style={{ padding: "16px 18px", borderBottom: "1.5px solid var(--line)" }}>
-          <div style={{ fontWeight: 700 }}>{other} 님과의 채팅</div>
-          {conv && <Link href={`/items/${conv.item_id}`} className="muted" style={{ textDecoration: "underline" }}>{conv.items?.name ?? "(삭제된 물건)"}</Link>}
+        <div className="chat-head">
+          <div className="user-avatar">{other ? other[0] : "?"}</div>
+          <div>
+            <div style={{ fontWeight: 700 }}>{other} 님</div>
+            {conv && <Link href={`/items/${conv.item_id}`} className="muted" style={{ textDecoration: "underline" }}>{conv.items?.name ?? "(삭제된 물건)"}</Link>}
+          </div>
         </div>
         <div className="chat-box" ref={box}>
           {msgs.length === 0 && <div className="muted" style={{ textAlign: "center", margin: "auto" }}>첫 메시지를 보내보세요 👋</div>}
@@ -61,18 +65,18 @@ function ChatRoom() {
             const me = m.sender_id === user?.id;
             return (
               <div key={m.id}>
-                <div className={`chat-bubble ${me ? "me" : "owner"}`} style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{m.body}</div>
+                <div className={`chat-bubble ${me ? "me" : "owner"}`}>{m.body}</div>
                 <div className={`chat-time ${me ? "me" : ""}`}>{new Date(m.created_at).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })}</div>
               </div>
             );
           })}
         </div>
-        <form className="chat-input-row" style={{ padding: 12, marginTop: 0 }} onSubmit={send}>
+        <form className="chat-input-row" onSubmit={send}>
           <input value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} placeholder="메시지를 입력하세요" />
           <button className="btn btn-primary">전송</button>
         </form>
       </div>
-      <p className="muted" style={{ marginTop: 10, fontSize: 12 }}>⚠️ 외부 메신저나 계좌로 선입금을 요구하는 경우 사기일 수 있어요.</p>
+      <p className="safety">외부 메신저나 계좌로 선입금을 요구하는 경우 사기일 수 있어요.</p>
     </main>
   );
 }

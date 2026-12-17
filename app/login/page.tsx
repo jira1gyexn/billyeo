@@ -55,13 +55,13 @@ function LoginForm() {
         <div className="field"><label>이메일</label><input value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" placeholder="you@example.com" /></div>
         <div className="field"><label>비밀번호</label><input value={pw} onChange={(e) => setPw(e.target.value)} type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} placeholder="8자 이상" /></div>
         {mode === "signup" && (
-          <label className="muted" style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 12 }}>
+          <label className="check-row">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
             <span>(필수) <a href="/terms" target="_blank" style={{ textDecoration: "underline" }}>이용약관</a> 및 <a href="/privacy" target="_blank" style={{ textDecoration: "underline" }}>개인정보처리방침</a>에 동의합니다</span>
           </label>
         )}
         <div className="auth-msg">{msg}</div>
-        <button className="btn btn-primary" style={{ width: "100%" }} disabled={busy}>{busy ? "처리 중…" : mode === "login" ? "로그인" : "회원가입"}</button>
+        <button className="btn btn-primary btn-lg" style={{ width: "100%" }} disabled={busy}>{busy ? "처리 중…" : mode === "login" ? "로그인" : "회원가입"}</button>
       </form>
     </main>
   );

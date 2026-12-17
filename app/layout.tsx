@@ -15,8 +15,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preload" href="/fonts/OkDanDan-Bold.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;600;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap"
           rel="stylesheet"
         />
       </head>

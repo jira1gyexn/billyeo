@@ -1,25 +1,26 @@
 import Link from "next/link";
 import { avgRating, bgFor, money, type Item } from "@/lib/constants";
-import Stars from "./Stars";
+
+export const statusLabel = (s: string) => (s === "available" ? "대여가능" : s === "rented" ? "대여중" : "숨김");
 
 export default function ItemCard({ item, idx }: { item: Item; idx: number }) {
-  const rot = idx % 3 === 0 ? "-1deg" : idx % 3 === 1 ? "1deg" : "0.4deg";
+  const rot = idx % 3 === 0 ? "-0.8deg" : idx % 3 === 1 ? "0.8deg" : "0.3deg";
   const r = avgRating(item.reviews);
   return (
     <Link href={`/items/${item.id}`} className="tag-card" style={{ transform: `rotate(${rot})` }}>
       <div className="hole" />
       <div className="tag-thumb" style={{ background: bgFor(item.category) }}>
         {item.image_url ? <img src={item.image_url} alt={item.name} /> : item.emoji}
+        <span className={`thumb-badge ${item.status}`}>{statusLabel(item.status)}</span>
       </div>
       <div className="tag-body">
-        <div className="cat">{item.category}{item.region ? ` · ${item.region}` : ""}</div>
+        <div className="cat">{item.region || item.category}</div>
         <h3>{item.name}</h3>
-        <div className="rating-line">
-          {r ? <><Stars rating={r.avg} size={11} /> <span className="mono">{r.avg.toFixed(1)} ({r.count})</span></> : "아직 리뷰 없음"}
-        </div>
         <div className="price-row">
           <div className="price">{money(item.price_per_day)}<small>/일</small></div>
-          <div className={`status-stamp ${item.status}`}>{item.status === "available" ? "대여가능" : "대여중"}</div>
+          <div className="rating-line">
+            {r ? <><span className="star">★</span><span>{r.avg.toFixed(1)}</span><span>({r.count})</span></> : "리뷰 없음"}
+          </div>
         </div>
       </div>
     </Link>

@@ -52,13 +52,23 @@ function NewItemForm() {
         <h2 className="display">내 물건 등록하기</h2>
         <p className="sub">간단히 정보를 입력하면 목록에 바로 올라가요.</p>
         <div className="field">
-          <label>사진 (선택, 5MB 이하)</label>
-          <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => pickFile(e.target.files?.[0] || null)} />
-          {preview && <img src={preview} alt="미리보기" className="photo-preview" />}
+          <label>사진 (선택)</label>
+          {preview ? (
+            <div>
+              <img src={preview} alt="미리보기" className="photo-preview" />
+              <button type="button" className="btn btn-ghost btn-sm" style={{ marginTop: 8 }} onClick={() => pickFile(null)}>사진 지우기</button>
+            </div>
+          ) : (
+            <label className="upload-box">
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => pickFile(e.target.files?.[0] || null)} />
+              <b>사진 올리기</b>
+              <span>JPG·PNG·WEBP, 5MB 이하 · 사진이 있으면 더 잘 빌려져요</span>
+            </label>
+          )}
         </div>
         {!file && (
           <div className="field">
-            <label>사진이 없으면 아이콘 선택</label>
+            <label>사진 대신 쓸 아이콘</label>
             <div className="emoji-picker">
               {EMOJIS.map((em) => <div key={em} className={`emoji-opt ${em === emoji ? "selected" : ""}`} onClick={() => setEmoji(em)}>{em}</div>)}
             </div>
@@ -76,7 +86,7 @@ function NewItemForm() {
           <div className="field"><label>보증금 (원)</label><input value={deposit} onChange={(e) => setDeposit(e.target.value)} type="number" min={0} placeholder="30000" /></div>
         </div>
         <div className="field"><label>설명</label><textarea value={desc} onChange={(e) => setDesc(e.target.value)} rows={3} maxLength={1000} placeholder="상태와 특징, 구성품을 적어주세요" /></div>
-        <button className="btn btn-primary" style={{ width: "100%" }} onClick={submit} disabled={busy}>{busy ? "등록 중…" : "등록 완료"}</button>
+        <button className="btn btn-primary btn-lg" style={{ width: "100%" }} onClick={submit} disabled={busy}>{busy ? "등록 중…" : "등록 완료"}</button>
       </div>
     </main>
   );
