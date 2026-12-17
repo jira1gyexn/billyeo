@@ -237,6 +237,14 @@ create policy "msg read"   on public.messages for select to authenticated using 
 create policy "msg insert" on public.messages for insert to authenticated
   with check (sender_id = auth.uid() and public.is_participant(conversation_id));
 
+-- 테이블 접근 권한 (Data API 설정과 상관없이 동작하도록 명시. 실제 허용 범위는 위 RLS 정책이 결정)
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles, public.items, public.reviews to anon, authenticated;
+grant select, insert, update, delete on public.items to authenticated;
+grant update on public.profiles to authenticated;
+grant select, insert on public.rentals, public.reviews, public.conversations, public.messages to authenticated;
+revoke update, delete on public.rentals from anon, authenticated;
+
 grant execute on function public.set_rental_status(bigint, text) to authenticated;
 
 -- 실시간 채팅
