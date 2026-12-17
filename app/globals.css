@@ -294,3 +294,15 @@ footer a{text-decoration:underline;}
   header{flex-wrap:wrap; row-gap:8px;}
   nav{display:flex; order:3; width:100%; justify-content:space-around; gap:8px;}
 }
+.chat-bubble{width:fit-content;}
+.chat-bubble.me{margin-left:auto;}
+@media (max-width:640px){
+  .hero{padding:36px 16px 24px;}
+  .categories{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; padding-bottom:6px; margin-left:-16px; margin-right:-16px; padding-left:16px; padding-right:16px; scrollbar-width:none;}
+  .categories::-webkit-scrollbar{display:none;}
+  .grid{grid-template-columns:repeat(2,1fr); gap:12px; padding:0 14px 40px;}
+  .tag-thumb{height:100px; font-size:34px; margin:20px 8px 0;}
+  .tag-body{padding:10px 10px 12px;}
+  .tag-body h3{font-size:14px;}
+  .section-title{padding:0 14px; margin-top:28px;}
+}
