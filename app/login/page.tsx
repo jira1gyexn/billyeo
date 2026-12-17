@@ -41,8 +41,14 @@ function LoginForm() {
   }
 
   return (
-    <main className="page" style={{ maxWidth: 420 }}>
-      <form className="panel form-body" onSubmit={submit}>
+    <main className="page" style={{ maxWidth: 900 }}>
+      <div className="panel auth-split">
+      <div className="auth-art">
+        <div className="art-tag" />
+        <h3>사지 말고<br />빌려 쓰는<br />우리 동네 물건</h3>
+        <ul><li>하루 단위로 필요한 만큼만</li><li>보증금은 반납하면 환급</li><li>반납한 사람만 남기는 진짜 리뷰</li></ul>
+      </div>
+      <form className="form-body" onSubmit={submit}>
         <h2 className="display">{mode === "login" ? "로그인" : "회원가입"}</h2>
         <p className="sub">빌리고 빌려주려면 로그인이 필요해요.</p>
         <div className="auth-tabs">
@@ -63,6 +69,7 @@ function LoginForm() {
         <div className="auth-msg">{msg}</div>
         <button className="btn btn-primary btn-lg" style={{ width: "100%" }} disabled={busy}>{busy ? "처리 중…" : mode === "login" ? "로그인" : "회원가입"}</button>
       </form>
+      </div>
     </main>
   );
 }

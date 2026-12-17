@@ -6,6 +6,7 @@ import { CATEGORIES, EMOJIS, errMsg } from "@/lib/constants";
 import { useAuth } from "@/components/AuthProvider";
 import { useToast } from "@/components/Toast";
 import RequireAuth from "@/components/RequireAuth";
+import { IconPlus } from "@/components/Icons";
 
 function NewItemForm() {
   const { user } = useAuth(); const router = useRouter(); const toast = useToast();
@@ -61,6 +62,7 @@ function NewItemForm() {
           ) : (
             <label className="upload-box">
               <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => pickFile(e.target.files?.[0] || null)} />
+              <span className="up-ic"><IconPlus /></span>
               <b>사진 올리기</b>
               <span>JPG·PNG·WEBP, 5MB 이하 · 사진이 있으면 더 잘 빌려져요</span>
             </label>

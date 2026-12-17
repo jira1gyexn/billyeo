@@ -55,7 +55,7 @@ export default function Home() {
           <div className="hero-points"><span>하루 단위 대여</span><span>보증금은 반납 시 환급</span><span>반납한 사람만 남기는 리뷰</span></div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          {[["⛺", "캠핑 텐트", "15,000", "#E4F0EE"], ["📷", "미러리스 카메라", "25,000", "#E7ECF5"], ["🛠️", "전동드릴 세트", "8,000", "#F3E9DC"]].map(([e, n, p, bg]) => (
+          {[["⛺", "캠핑 텐트", "15,000", "#DFE8DF"], ["📷", "미러리스 카메라", "25,000", "#E6E9E4"], ["🛠️", "전동드릴 세트", "8,000", "#F1E3D0"]].map(([e, n, p, bg]) => (
             <div className="mini-tag" key={n}><div className="mt-thumb" style={{ background: bg }}>{e}</div><b>{n}</b><div className="mt-price">{p}원<small>/일</small></div></div>
           ))}
           <div className="stamp">대여중</div>
@@ -86,6 +86,27 @@ export default function Home() {
         )}
         {items.map((i, idx) => <ItemCard key={i.id} item={i} idx={idx} />)}
       </div>
+
+      <section className="how">
+        <div className="how-inner">
+          <h2 className="display">이렇게 빌려요</h2>
+          <div className="how-steps">
+            <div className="how-step"><b>찾고 물어보기</b><span>필요한 물건을 찾아 채팅으로 상태와 거래 장소를 확인해요.</span></div>
+            <div className="how-step"><b>빌리기 요청</b><span>날짜와 일수를 정해 요청하면, 빌려주는 분이 수락해요.</span></div>
+            <div className="how-step"><b>반납하고 리뷰</b><span>쓰고 돌려주면 보증금을 돌려받고, 리뷰로 신뢰를 쌓아요.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="lend-cta">
+        <div className="lend-inner">
+          <div>
+            <h2 className="display">안 쓰는 물건, 빌려주고 용돈 벌어요</h2>
+            <p>사진 한 장과 하루 대여료만 정하면 바로 올라가요.</p>
+          </div>
+          <Link className="btn btn-lg" href="/items/new">물건 등록하기</Link>
+        </div>
+      </section>
     </main>
   );
 }

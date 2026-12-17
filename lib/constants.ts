@@ -6,12 +6,12 @@ export const EMOJIS = ["⛺", "🛠️", "📽️", "🎈", "🚲", "👶", "�
 export const FEE_RATE = 0.1;
 
 const BG: Record<string, string> = {
-  "디지털/가전": "#E7ECF5", "가구/인테리어": "#F3E9DC", "유아동/유아도서": "#FDF0DC",
-  "생활/가공식품": "#E9F2E0", "여성의류": "#FBE7E0", "여성잡화": "#F6E5EE",
-  "뷰티/미용": "#FDE8EF", "남성패션/잡화": "#E4EEE9", "스포츠/레저": "#E4F0EE",
-  "게임/취미": "#EDE7F6", "도서/티켓/음반": "#EAF0F5", "반려동물용품": "#F3ECE0", "기타 중고물품": "#EFEFEF",
+  "디지털/가전": "#E6E9E4", "가구/인테리어": "#F1E3D0", "유아동/유아도서": "#F8E7CF",
+  "생활/가공식품": "#E5EAD6", "여성의류": "#F6DED5", "여성잡화": "#F1E0E2",
+  "뷰티/미용": "#F6E0DC", "남성패션/잡화": "#E2E4DA", "스포츠/레저": "#DFE8DF",
+  "게임/취미": "#E8E1EA", "도서/티켓/음반": "#E4E4DC", "반려동물용품": "#EFE5D4", "기타 중고물품": "#ECE6DC",
 };
-export const bgFor = (cat: string) => BG[cat] || "#F1F4EF";
+export const bgFor = (cat: string) => BG[cat] || "#ECE6DC";
 export const money = (n: number) => n.toLocaleString("ko-KR") + "원";
 
 export const RENTAL_STATUS: Record<string, string> = {

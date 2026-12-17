@@ -38,6 +38,11 @@ export default function ItemDetail() {
   }, [itemId]);
 
   useEffect(() => { if (Number.isFinite(itemId)) load(); else setNotFound(true); }, [itemId, load]);
+  const showCta = !!item && user?.id !== item.owner_id;
+  useEffect(() => {
+    document.body.classList.toggle("has-cta", showCta);
+    return () => document.body.classList.remove("has-cta");
+  }, [showCta]);
 
   // 반납 완료된 내 대여 중 아직 리뷰를 안 쓴 것 찾기
   useEffect(() => {
@@ -109,7 +114,7 @@ export default function ItemDetail() {
     <main className="page-wide">
       <Link href="/" className="back-link"><IconBack /> 목록으로</Link>
       <div className="detail-grid">
-        <div>
+        <div className="d-main">
           <div className="detail-thumb" style={{ background: bgFor(item.category) }}>
             {item.image_url ? <img src={item.image_url} alt={item.name} /> : item.emoji}
           </div>
@@ -127,26 +132,6 @@ export default function ItemDetail() {
             </div>
           </div>
 
-          <div className="review-section">
-            <h4>리뷰 {reviews.length}개</h4>
-            {reviews.length === 0 && <div className="review-empty">아직 리뷰가 없어요.</div>}
-            {reviews.map((rv) => (
-              <div className="review-item" key={rv.id}>
-                <div className="review-head"><span>{rv.profiles?.name ?? "알 수 없음"}</span><Stars rating={rv.rating} /></div>
-                <div className="review-comment">{rv.comment}</div>
-              </div>
-            ))}
-            {reviewableRental && (
-              <div className="review-form">
-                <div className="star-input" role="radiogroup" aria-label="별점">
-                  {[1, 2, 3, 4, 5].map((n) => <span key={n} role="radio" aria-checked={n === myRating} className={n <= myRating ? "active" : ""} onClick={() => setMyRating(n)}>★</span>)}
-                </div>
-                <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} maxLength={500} placeholder="대여 경험을 남겨주세요" />
-                <button className="btn btn-primary btn-sm" onClick={submitReview}>리뷰 등록</button>
-              </div>
-            )}
-            {!isOwner && !reviewableRental && <div className="review-empty">리뷰는 이 물건을 빌리고 반납을 마친 분만 남길 수 있어요.</div>}
-          </div>
         </div>
 
         <aside className="book-card">
@@ -189,7 +174,39 @@ export default function ItemDetail() {
           </div>
           {!isOwner && <p className="book-hint">요청 후 빌려주는 분이 수락하면 대여가 확정돼요. 결제와 보증금은 지금은 당사자끼리 직접 정산해요.</p>}
         </aside>
+
+        <div className="d-rev">
+          <div className="review-section">
+            <h4>리뷰 {reviews.length}개</h4>
+            {reviews.length === 0 && <div className="review-empty">아직 리뷰가 없어요.</div>}
+            {reviews.map((rv) => (
+              <div className="review-item" key={rv.id}>
+                <div className="review-head"><span>{rv.profiles?.name ?? "알 수 없음"}</span><Stars rating={rv.rating} /></div>
+                <div className="review-comment">{rv.comment}</div>
+              </div>
+            ))}
+            {reviewableRental && (
+              <div className="review-form">
+                <div className="star-input" role="radiogroup" aria-label="별점">
+                  {[1, 2, 3, 4, 5].map((n) => <span key={n} role="radio" aria-checked={n === myRating} className={n <= myRating ? "active" : ""} onClick={() => setMyRating(n)}>★</span>)}
+                </div>
+                <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} maxLength={500} placeholder="대여 경험을 남겨주세요" />
+                <button className="btn btn-primary btn-sm" onClick={submitReview}>리뷰 등록</button>
+              </div>
+            )}
+            {!isOwner && !reviewableRental && <div className="review-empty">리뷰는 이 물건을 빌리고 반납을 마친 분만 남길 수 있어요.</div>}
+          </div>
+        </div>
       </div>
+
+      {!isOwner && (
+        <div className="m-cta">
+          <div className="p">{money(item.price_per_day)}<small> /일</small></div>
+          <button className="btn btn-primary" onClick={requestRental} disabled={busy || item.status !== "available"}>
+            {item.status === "available" ? `${d}일 빌리기 요청` : "지금은 대여중"}
+          </button>
+        </div>
+      )}
     </main>
   );
 }

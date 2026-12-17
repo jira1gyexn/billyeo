@@ -27,10 +27,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           <ToastProvider>
             <Header />
-            {children}
+            <div className="app-main">{children}</div>
             <footer>
-              © 빌려드립니다 · <Link href="/terms">이용약관</Link> · <Link href="/privacy">개인정보처리방침</Link>
-              <br />빌려드립니다는 통신판매중개자로서 거래 당사자가 아니며, 물건의 상태·대여 이행에 대한 책임은 각 회원에게 있습니다.
+              <div className="f-brand"><div className="tag-icon" /><span className="display">빌려드립니다</span></div>
+              <div className="f-links"><Link href="/terms">이용약관</Link><Link href="/privacy">개인정보처리방침</Link></div>
+              <p className="f-note">© 빌려드립니다 · 빌려드립니다는 통신판매중개자로서 거래 당사자가 아니며, 물건의 상태·대여 이행에 대한 책임은 각 회원에게 있습니다.</p>
             </footer>
           </ToastProvider>
         </AuthProvider>

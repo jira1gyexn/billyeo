@@ -295,3 +295,82 @@ footer a{text-decoration:underline;}
   .chat-box{height:calc(100vh - 300px);}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important;}}
+
+/* =========================================================
+   2차 다듬기
+   ========================================================= */
+body{min-height:100vh; display:flex; flex-direction:column;}
+.app-main{flex:1;}
+
+/* 푸터 */
+footer{text-align:left; padding:28px max(24px, calc((100vw - 1180px)/2)); display:flex; justify-content:space-between; align-items:flex-start; gap:16px 32px; flex-wrap:wrap; background:var(--card);}
+footer .f-brand{display:flex; align-items:center; gap:8px; color:var(--ink); font-size:18px;}
+footer .f-brand .tag-icon{width:20px; height:20px;}
+footer .f-brand .tag-icon::after{top:4px; left:4px; width:5px; height:5px;}
+footer .f-links{display:flex; gap:16px; font-size:13px;}
+footer .f-note{flex-basis:100%; font-size:12px; line-height:1.6;}
+
+/* 사진 업로드 상자 */
+.field .upload-box{display:flex; padding:26px 20px;}
+.upload-box .up-ic{width:44px; height:44px; border-radius:12px; background:var(--primary-tint); color:var(--primary-deep); display:flex; align-items:center; justify-content:center; margin-bottom:6px;}
+
+/* 이렇게 빌려요 */
+.how{max-width:1180px; margin:8px auto 0; padding:0 24px;}
+.how-inner{background:var(--card); border:1.5px solid var(--line); border-radius:22px; padding:30px 32px;}
+.how h2{font-size:26px; margin-bottom:20px;}
+.how-steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; counter-reset:st;}
+.how-step{position:relative; padding:18px 18px 18px 64px; border-radius:16px; background:var(--bg);}
+.how-step::before{counter-increment:st; content:counter(st); position:absolute; left:18px; top:18px; width:32px; height:32px; border-radius:50%; background:var(--primary); color:#fff; font-family:'OkDanDan','Noto Sans KR',sans-serif; font-size:17px; display:flex; align-items:center; justify-content:center;}
+.how-step b{display:block; font-size:15.5px;}
+.how-step span{display:block; font-size:13.5px; color:var(--ink-soft); margin-top:3px;}
+
+/* 빌려주기 배너 */
+.lend-cta{max-width:1180px; margin:22px auto 72px; padding:0 24px;}
+.lend-inner{background:var(--primary); color:#fff; border-radius:22px; padding:30px 32px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; position:relative; overflow:hidden;}
+.lend-inner::after{content:''; position:absolute; right:-40px; bottom:-60px; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.08);}
+.lend-inner h2{font-size:28px; line-height:1.2;}
+.lend-inner p{margin-top:6px; color:rgba(255,255,255,.85); font-size:15px;}
+.lend-inner .btn{background:#fff; color:var(--primary-deep); position:relative; z-index:1;}
+.lend-inner .btn:hover{background:var(--bg);}
+.grid{padding-bottom:40px;}
+
+/* 상세: 영역 배치 (모바일에서 예약 박스를 설명 바로 아래로) */
+.detail-grid{grid-template-areas:"main book" "rev book";}
+.d-main{grid-area:main;}
+.d-rev{grid-area:rev;}
+.book-card{grid-area:book;}
+.d-rev .review-section{margin-top:0;}
+.m-cta{display:none;}
+
+/* 로그인 2단 */
+.auth-split{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1fr); max-width:860px; margin:0 auto;}
+.auth-art{background:var(--primary); color:#fff; padding:36px 32px; display:flex; flex-direction:column; justify-content:space-between; gap:28px; position:relative; overflow:hidden;}
+.auth-art h3{font-family:'OkDanDan','Noto Sans KR',sans-serif; font-weight:400; font-size:30px; line-height:1.25;}
+.auth-art ul{list-style:none; display:grid; gap:10px; font-size:14.5px;}
+.auth-art li::before{content:'✓'; font-weight:900; margin-right:8px;}
+.auth-art .art-tag{position:absolute; right:-18px; top:96px; width:120px; height:150px; background:rgba(255,255,255,.12); border-radius:8px 8px 18px 18px; transform:rotate(12deg);}
+.auth-art .art-tag::before{content:''; position:absolute; top:14px; left:14px; width:14px; height:14px; border-radius:50%; background:var(--primary);}
+
+@media (max-width:900px){
+  .how-steps{grid-template-columns:1fr;}
+  .detail-grid{grid-template-areas:"main" "book" "rev";}
+  .d-rev{margin-top:4px;}
+}
+@media (max-width:640px){
+  footer{padding:22px 16px; padding-bottom:22px;}
+  .how{padding:0 16px;}
+  .how-inner{padding:22px 18px;}
+  .how h2{font-size:22px; margin-bottom:14px;}
+  .lend-cta{padding:0 16px; margin:16px auto 40px;}
+  .lend-inner{padding:24px 20px;}
+  .lend-inner h2{font-size:23px;}
+  .lend-inner .btn{width:100%;}
+  .auth-split{grid-template-columns:1fr;}
+  .auth-art{display:none;}
+  /* 모바일 상세: 하단 고정 예약 바 */
+  body.has-cta .tab-bar{display:none;}
+  .m-cta{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:61; align-items:center; gap:12px; background:var(--card); border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom));}
+  .m-cta .p{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:18px;}
+  .m-cta .p small{font-size:12px; color:var(--ink-soft); font-weight:500;}
+  .m-cta .btn{margin-left:auto; padding:12px 22px;}
+}
